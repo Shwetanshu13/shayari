@@ -104,6 +104,27 @@ export const usersRelations = relations(usersTable, ({ many }) => ({
   sessions: many(sessionsTable),
 }));
 
+export const accountsRelations = relations(accountsTable, ({ one }) => ({
+  user: one(usersTable, {
+    fields: [accountsTable.userId],
+    references: [usersTable.id],
+  }),
+}));
+
+export const sessionsRelations = relations(sessionsTable, ({ one }) => ({
+  user: one(usersTable, {
+    fields: [sessionsTable.userId],
+    references: [usersTable.id],
+  }),
+}));
+
+export const authenticatorsRelations = relations(authenticatorsTable, ({ one }) => ({
+  user: one(usersTable, {
+    fields: [authenticatorsTable.userId],
+    references: [usersTable.id],
+  }),
+}));
+
 export const shayarisRelations = relations(shayarisTable, () => ({}));
 
 export type AdminRole = (typeof adminRoleEnum.enumValues)[number];
