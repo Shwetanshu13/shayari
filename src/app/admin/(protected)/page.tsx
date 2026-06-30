@@ -38,7 +38,7 @@ export default async function AdminDashboardPage() {
               <div className="mt-5 flex gap-3">
                 <Link
                   href={`/admin/shayaris/${shayari.id}`}
-                  className="border border-[color:var(--border-ink)] px-3 py-2 text-sm text-[color:var(--ink)] transition hover:bg-black/5"
+                  className="border border-[color:var(--border-ink)] px-3 py-2 text-sm text-[color:var(--ink)] transition hover:bg-black/5 cursor-pointer"
                 >
                   Edit
                 </Link>
@@ -46,7 +46,7 @@ export default async function AdminDashboardPage() {
                   <input type="hidden" name="id" value={shayari.id} />
                   <button
                     type="submit"
-                    className="border border-[color:var(--border-ink)] px-3 py-2 text-sm text-[color:var(--ink)] transition hover:bg-black/5"
+                    className="border border-[color:var(--border-ink)] px-3 py-2 text-sm text-[color:var(--ink)] transition hover:bg-black/5 cursor-pointer"
                   >
                     Delete
                   </button>
@@ -76,7 +76,7 @@ export default async function AdminDashboardPage() {
 
           <button
             type="submit"
-            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90"
+            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90 cursor-pointer"
           >
             Save Shayari
           </button>
