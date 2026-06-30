@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shayari on Parchment
 
-## Getting Started
+A minimal single-author shayari publishing site built with Next.js App Router, PostgreSQL, Drizzle ORM, Auth.js, and Tailwind CSS.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- PostgreSQL
+- Drizzle ORM
+- Auth.js / NextAuth credentials auth with database sessions
+- Tailwind CSS 4
+- `pnpm`
+
+## Features
+
+- Public infinite-scroll shayari feed
+- Keyword search that works against Hindi/Devanagari text via PostgreSQL `ILIKE`
+- Medieval parchment-inspired reading experience
+- Protected `/admin` area with custom login
+- Shayari create, edit, and delete flows
+- Super-admin-only admin account management
+- Drizzle schema and generated SQL migration included
+
+## Environment
+
+Copy `.env.example` to `.env.local` and fill in real values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/shayari
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-long-random-secret
+ADMIN_NAME=Head Poet
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace-with-a-strong-password
+ADMIN_ROLE=super_admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+pnpm db:migrate
+pnpm db:seed-admin
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open `http://localhost:3000` for the public site and `http://localhost:3000/admin/login` for the admin panel.
 
-## Learn More
+## Useful Commands
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm lint
+pnpm build
+pnpm db:generate
+pnpm db:migrate
+pnpm db:push
+pnpm db:studio
+pnpm db:seed-admin
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The codebase is implemented in TypeScript because your execution checklist explicitly asked for TypeScript project setup, even though the earlier stack line mentioned JavaScript.
+- `/admin` route protection is handled with `proxy.ts`, while route handlers and server actions also perform server-side auth checks.

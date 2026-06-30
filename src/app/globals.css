@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f2e8cf;
+  --paper-deep: #ead9b2;
+  --ink: #1c1917;
+  --muted-ink: #5f5447;
+  --border-ink: rgba(56, 43, 28, 0.28);
+  --shadow-ink: rgba(62, 47, 33, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top, rgba(255, 250, 240, 0.9), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 22%),
+    linear-gradient(135deg, rgba(130, 98, 65, 0.05), transparent 45%),
+    var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body), serif;
+  background:
+    linear-gradient(rgba(82, 58, 35, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 58, 35, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at center, rgba(255, 252, 245, 0.24), transparent 45%),
+    linear-gradient(180deg, rgba(245, 236, 214, 0.94), rgba(242, 232, 207, 0.98));
+  background-size: 24px 24px, 24px 24px, auto, auto;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+::selection {
+  background: rgba(89, 64, 42, 0.18);
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
 }
