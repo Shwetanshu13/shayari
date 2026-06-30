@@ -102,7 +102,7 @@ export default async function AdminUsersPage() {
 
           <button
             type="submit"
-            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90"
+            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90 cursor-pointer"
           >
             Create Admin
           </button>
