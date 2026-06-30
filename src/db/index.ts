@@ -4,8 +4,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import * as schema from "./schema";
 
 const connectionString =
-  process.env.DATABASE_URL ??
-  "postgres://postgres:postgres@localhost:5432/shayari";
+  process.env.DATABASE_URL ?? ""; 
 
 declare global {
   var __shayari_db__:

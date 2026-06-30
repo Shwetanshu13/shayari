@@ -2,12 +2,12 @@ import { loadEnvConfig } from "@next/env";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 
-import { db } from "../src/db";
-import { usersTable } from "../src/db/schema";
 
 loadEnvConfig(process.cwd());
 
 async function seedAdmin() {
+  const { db } = await import("../src/db");
+  const { usersTable } = await import("../src/db/schema");
   const name = process.env.ADMIN_NAME?.trim();
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD?.trim();
@@ -47,5 +47,6 @@ seedAdmin()
     process.exitCode = 1;
   })
   .finally(async () => {
+    const { db } = await import("../src/db");
     await db.$client.end();
   });
