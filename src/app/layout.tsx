@@ -15,8 +15,8 @@ const bodyFont = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Shayari on Parchment",
-  description: "A minimal single-author shayari archive with a parchment soul.",
+  title: "Rajiv Ranjan Sinha",
+  description: "A minimal shayari archive by Rajiv Ranjan Sinha.",
 };
 
 export default function RootLayout({

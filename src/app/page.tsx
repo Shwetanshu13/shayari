@@ -18,7 +18,7 @@ export default async function Home() {
           <Feather className="size-5" />
         </div>
         <p className="text-xs uppercase tracking-[0.45em] text-[color:var(--muted-ink)]">
-          Single Author Collection
+          Rajiv Ranjan Sinha
         </p>
         <h1 className="mt-5 font-display text-5xl leading-tight text-[color:var(--ink)] sm:text-6xl">
           Shayari on Parchment

@@ -7,7 +7,7 @@ export default async function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center px-6 py-16">
       <div className="w-full max-w-md border border-[color:var(--border-ink)] bg-[color:rgba(255,248,232,0.72)] p-8 shadow-[0_18px_55px_rgba(64,46,31,0.08)]">
         <p className="text-xs uppercase tracking-[0.35em] text-[color:var(--muted-ink)]">
-          Private Archive
+          Rajiv Ranjan Sinha
         </p>
         <h1 className="mt-3 font-display text-4xl text-[color:var(--ink)]">
           Admin Login

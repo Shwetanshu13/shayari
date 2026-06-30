@@ -59,3 +59,80 @@ select {
 .font-display {
   font-family: var(--font-display), serif;
 }
+
+/* Archeological / Old Mining Paper Styles */
+.archeological-paper {
+  background-color: #e2d4b7;
+  background-image:
+    /* Fake shadow for top-right fold */
+    radial-gradient(circle at calc(100% - 20px) 20px, rgba(50, 30, 10, 0.25) 0%, transparent 40px),
+    /* Fake shadow for bottom-left fold */
+    radial-gradient(circle at 20px calc(100% - 20px), rgba(50, 30, 10, 0.25) 0%, transparent 40px),
+    /* Horizontal fold line */
+    linear-gradient(to bottom, transparent 49%, rgba(101, 77, 50, 0.08) 50%, rgba(255, 255, 255, 0.15) 51%, transparent 52%),
+    /* Vertical fold line */
+    linear-gradient(to right, transparent 30%, rgba(101, 77, 50, 0.06) 31%, rgba(255, 255, 255, 0.1) 32%, transparent 33%),
+    /* Dirt / water stains */
+    radial-gradient(circle at 10% 80%, rgba(139, 115, 85, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(139, 115, 85, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(245, 235, 210, 0.4) 0%, transparent 70%),
+    /* Micro grain */
+    repeating-linear-gradient(45deg, transparent, transparent 1px, rgba(139, 115, 85, 0.03) 1px, rgba(139, 115, 85, 0.03) 2px);
+  
+  /* Ragged edges + 2 big cuts */
+  clip-path: polygon(
+    2px 2px, 
+    20% 0px, 40% 3px, 60% 0px, 80% 2px, calc(100% - 40px) 0px, 
+    100% 40px, 
+    calc(100% - 2px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% calc(100% - 2px), 
+    80% 100%, 60% calc(100% - 2px), 40% 100%, 20% calc(100% - 3px), 40px 100%, 
+    0px calc(100% - 40px), 
+    3px 75%, 0px 50%, 2px 25%
+  );
+  
+  /* Burnt edges */
+  box-shadow: 
+    inset 0 0 50px rgba(101, 77, 50, 0.15),
+    inset 0 0 15px rgba(101, 77, 50, 0.25),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.2);
+    
+  /* Outer shadow using filter so it follows the clip-path */
+  filter: drop-shadow(2px 3px 6px rgba(0, 0, 0, 0.15)) drop-shadow(4px 8px 16px rgba(0, 0, 0, 0.05));
+  
+  transition: transform 300ms ease, filter 300ms ease;
+}
+
+.archeological-paper:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+  filter: drop-shadow(4px 6px 12px rgba(0, 0, 0, 0.2)) drop-shadow(8px 16px 24px rgba(0, 0, 0, 0.1));
+}
+
+/* Folded flaps */
+.archeological-paper::before,
+.archeological-paper::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+/* Top right flap */
+.archeological-paper::before {
+  top: 0;
+  right: 0;
+  background: linear-gradient(225deg, transparent 50%, rgba(255, 255, 255, 0.4) 50%, rgba(209, 193, 163, 1) 60%, rgba(184, 166, 130, 1) 100%);
+}
+
+/* Bottom left flap */
+.archeological-paper::after {
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.4) 50%, rgba(209, 193, 163, 1) 60%, rgba(184, 166, 130, 1) 100%);
+}
+
+.archeological-ink {
+  color: #2a221a;
+  /* Simulates ink bleeding into old fibrous paper */
+  text-shadow: 0px 0px 1px rgba(42, 34, 26, 0.4), 1px 1px 2px rgba(42, 34, 26, 0.1);
+}

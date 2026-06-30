@@ -18,7 +18,7 @@ export default async function AdminLayout({
         <header className="flex flex-col gap-5 border-b border-[color:var(--border-ink)] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.35em] text-[color:var(--muted-ink)]">
-              Admin Chronicle
+              Rajiv Ranjan Sinha
             </p>
             <h1 className="mt-2 font-display text-3xl text-[color:var(--ink)]">
               Shayari Management

@@ -3,7 +3,7 @@
 import { Search, X } from "lucide-react";
 import { useDeferredValue, useEffect, useRef, useState, useTransition } from "react";
 
-import { formatDisplayDate } from "@/lib/utils";
+
 
 type ShayariItem = {
   id: number;
@@ -165,12 +165,15 @@ export function PublicFeed({
         {items.map((shayari) => (
           <article
             key={shayari.id}
-            className="border-b border-[color:var(--border-ink)] pb-8"
+            className="archeological-paper relative p-8 sm:p-10"
           >
-            <div className="mb-4 text-xs uppercase tracking-[0.25em] text-[color:var(--muted-ink)]">
-              {formatDisplayDate(shayari.createdAt)}
+            <div className="absolute left-4 top-4 sm:left-6 sm:top-6 text-[color:var(--border-ink)] opacity-30 mix-blend-multiply">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 13.9111L11.0889 11.8222V7H6.2V11.8222H8.28889L6.2 13.9111H9ZM16.8 13.9111L18.8889 11.8222V7H14V11.8222H16.0889L14 13.9111H16.8Z" />
+              </svg>
             </div>
-            <pre className="whitespace-pre-wrap break-words bg-transparent font-body text-xl leading-9 text-[color:var(--ink)]">
+            
+            <pre className="archeological-ink relative z-10 mt-6 whitespace-pre-wrap break-words bg-transparent font-body text-xl leading-9">
               {shayari.content}
             </pre>
           </article>
