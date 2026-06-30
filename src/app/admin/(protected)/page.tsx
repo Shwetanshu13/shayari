@@ -69,7 +69,7 @@ export default async function AdminDashboardPage() {
           <textarea
             name="content"
             required
-            rows={14}
+            rows={4}
             className="w-full border border-[color:var(--border-ink)] bg-transparent px-4 py-4 font-body text-lg leading-8 text-[color:var(--ink)] outline-none"
             placeholder="यहाँ अपनी शायरी लिखिए..."
           />
