@@ -12,7 +12,33 @@ export default async function AdminDashboardPage() {
   });
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid gap-10">
+      <aside className="h-fit border border-[color:var(--border-ink)] p-5">
+        <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--muted-ink)]">
+          New Entry
+        </p>
+        <h2 className="mt-2 font-display text-2xl text-[color:var(--ink)]">
+          Create Shayari
+        </h2>
+
+        <form action={createShayariAction} className="mt-5 flex flex-col gap-4">
+          <textarea
+            name="content"
+            required
+            rows={4}
+            className="w-full border border-[color:var(--border-ink)] bg-transparent px-4 py-4 font-body text-lg leading-8 text-[color:var(--ink)] outline-none"
+            placeholder="यहाँ अपनी शायरी लिखिए..."
+          />
+
+          <button
+            type="submit"
+            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90 cursor-pointer"
+          >
+            Save Shayari
+          </button>
+        </form>
+      </aside>
+
       <section className="space-y-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--muted-ink)]">
@@ -57,31 +83,6 @@ export default async function AdminDashboardPage() {
         </div>
       </section>
 
-      <aside className="h-fit border border-[color:var(--border-ink)] p-5">
-        <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--muted-ink)]">
-          New Entry
-        </p>
-        <h2 className="mt-2 font-display text-2xl text-[color:var(--ink)]">
-          Create Shayari
-        </h2>
-
-        <form action={createShayariAction} className="mt-5 flex flex-col gap-4">
-          <textarea
-            name="content"
-            required
-            rows={4}
-            className="w-full border border-[color:var(--border-ink)] bg-transparent px-4 py-4 font-body text-lg leading-8 text-[color:var(--ink)] outline-none"
-            placeholder="यहाँ अपनी शायरी लिखिए..."
-          />
-
-          <button
-            type="submit"
-            className="border border-[color:var(--border-ink)] bg-[color:var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.2em] text-[color:var(--paper)] transition hover:opacity-90 cursor-pointer"
-          >
-            Save Shayari
-          </button>
-        </form>
-      </aside>
     </div>
   );
 }
