@@ -24,8 +24,7 @@ export default async function Home() {
           Shayari on Parchment
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-8 text-[color:var(--muted-ink)] sm:text-lg">
-          A quiet archive of Hindi and Urdu-flavored verse, arranged like hand-kept
-          leaves in an old folio.
+          A quiet archive of Hindi and Urdu-flavored verses by Rajiv Ranjan Sinha
         </p>
         <p className="mt-8 border-y border-[color:var(--border-ink)] px-4 py-3 text-xs uppercase tracking-[0.3em] text-[color:var(--muted-ink)]">
           {totalShayaris} preserved entries
