@@ -1,4 +1,4 @@
-import { DrizzleAdapter } from "@auth/drizzle-adapter";
+
 import bcrypt from "bcryptjs";
 import type { NextAuthOptions } from "next-auth";
 import NextAuth from "next-auth";
@@ -6,26 +6,13 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import {
-  accountsTable,
-  authenticatorsTable,
-  sessionsTable,
-  usersTable,
-  verificationTokensTable,
-} from "@/db/schema";
+import { usersTable } from "@/db/schema";
 import { loginSchema } from "@/lib/validations";
 
 const authSecret =
   process.env.NEXTAUTH_SECRET ?? "replace-this-in-production";
 
 export const authOptions: NextAuthOptions = {
-  adapter: DrizzleAdapter(db, {
-    usersTable,
-    accountsTable,
-    sessionsTable,
-    verificationTokensTable,
-    authenticatorsTable,
-  }),
   secret: authSecret,
   session: {
     strategy: "jwt",
